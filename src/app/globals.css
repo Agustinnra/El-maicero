@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   EL MAICERO - Design System
+   ======================================== */
+
+:root {
+  /* Primary - Verde Menta (del logo) */
+  --maicero-mint: #7CB97A;
+  --maicero-mint-light: #A8D4A6;
+  --maicero-mint-dark: #5A9A58;
+  
+  /* Secondary - Verde Bosque */
+  --maicero-forest: #1B4332;
+  --maicero-forest-light: #2D6A4F;
+  --maicero-forest-dark: #0F2A1F;
+  
+  /* Accent - Dorado Maíz */
+  --maicero-gold: #F4B942;
+  --maicero-gold-light: #F7CE6B;
+  --maicero-gold-dark: #D4981F;
+  
+  /* Neutrals - Cálidos */
+  --maicero-cream: #FDFBF7;
+  --maicero-sand: #F5F0E8;
+  --maicero-stone: #E8E2D9;
+  --maicero-bark: #8B7355;
+  
+  /* Text */
+  --maicero-text: #2C2416;
+  --maicero-text-muted: #6B5D4D;
+  
+  /* Status */
+  --maicero-success: #22C55E;
+  --maicero-warning: #F59E0B;
+  --maicero-error: #EF4444;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(27, 67, 50, 0.05);
+  --shadow-md: 0 4px 12px rgba(27, 67, 50, 0.08);
+  --shadow-lg: 0 12px 32px rgba(27, 67, 50, 0.12);
+  --shadow-gold: 0 4px 16px rgba(244, 185, 66, 0.3);
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--maicero-text);
+  background-color: var(--maicero-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ========================================
+   Scrollbar Styling
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--maicero-sand);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--maicero-mint);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--maicero-mint-dark);
+}
+
+/* ========================================
+   Selection
+   ======================================== */
+
+::selection {
+  background-color: var(--maicero-mint);
+  color: var(--maicero-forest);
+}
+
+/* ========================================
+   Focus States
+   ======================================== */
+
+*:focus-visible {
+  outline: 2px solid var(--maicero-mint);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Custom Components
+   ======================================== */
+
+/* Primary Button - Dorado */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-full transition-all duration-300;
+  background: linear-gradient(135deg, var(--maicero-gold) 0%, var(--maicero-gold-dark) 100%);
+  color: var(--maicero-forest-dark);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 185, 66, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button - Verde */
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-full transition-all duration-300;
+  background: var(--maicero-forest);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: var(--maicero-forest-light);
+  transform: translateY(-2px);
+}
+
+/* Outline Button */
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-full transition-all duration-300;
+  background: transparent;
+  border: 2px solid var(--maicero-mint);
+  color: var(--maicero-forest);
+}
+
+.btn-outline:hover {
+  background: var(--maicero-mint);
+  color: var(--maicero-forest-dark);
+}
+
+/* Card Styles */
+.card {
+  @apply rounded-2xl overflow-hidden transition-all duration-300;
+  background: white;
+  border: 1px solid var(--maicero-stone);
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--maicero-mint-light);
+  transform: translateY(-4px);
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full;
+}
+
+.badge-gold {
+  background: linear-gradient(135deg, var(--maicero-gold-light) 0%, var(--maicero-gold) 100%);
+  color: var(--maicero-forest-dark);
+}
+
+.badge-mint {
+  background: var(--maicero-mint-light);
+  color: var(--maicero-forest);
+}
+
+.badge-forest {
+  background: var(--maicero-forest);
+  color: white;
+}
+
+/* Input Styles */
+.input {
+  @apply w-full px-4 py-3 rounded-xl transition-all duration-200;
+  background: white;
+  border: 2px solid var(--maicero-stone);
+  color: var(--maicero-text);
+}
+
+.input:focus {
+  border-color: var(--maicero-mint);
+  box-shadow: 0 0 0 4px rgba(124, 185, 122, 0.15);
+}
+
+.input::placeholder {
+  color: var(--maicero-text-muted);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 185, 66, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(244, 185, 66, 0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Stagger children animations */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 350ms; }
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--maicero-mint) 0%, var(--maicero-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237CB97A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark {
+  background: rgba(27, 67, 50, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ========================================
+   Admin Specific
+   ======================================== */
+
+.admin-sidebar {
+  background: linear-gradient(180deg, var(--maicero-forest) 0%, var(--maicero-forest-dark) 100%);
+}
+
+.admin-sidebar-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.admin-sidebar-link:hover {
+  background: rgba(124, 185, 122, 0.15);
+  color: white;
+}
+
+.admin-sidebar-link.active {
+  background: var(--maicero-mint);
+  color: var(--maicero-forest-dark);
+  font-weight: 600;
+}
+
+/* ========================================
+   Responsive Utilities
+   ======================================== */
+
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline {
+    @apply px-4 py-2.5 text-sm;
+  }
+}
